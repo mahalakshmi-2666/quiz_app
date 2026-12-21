@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Master</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Welcome Screen -->
+        <section id="welcome-screen" class="screen active">
+            <div class="welcome-card">
+                <div class="logo">🧠</div>
+                <h1>Quiz <span>Master</span></h1>
+                <p class="subtitle">Challenge your brain. Test your knowledge!</p>
+
+                <label for="player-name">Enter Your Name</label>
+                <input type="text" id="player-name" placeholder="Your name..." maxlength="25">
+
+                <label for="category">Choose Quiz Category</label>
+                <select id="category">
+                    <option value="General Knowledge">General Knowledge</option>
+                    <option value="Science">Science</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Sports">Sports</option>
+                    <option value="History">History</option>
+                </select>
+
+                <button id="start-btn" class="primary-btn">Start Quiz 🚀</button>
+
+                <div class="best-score">
+                    🏆 Your Best Score: <span id="best-score">0</span>
+                </div>
+
+                <button id="leaderboard-btn" class="text-btn">View Leaderboard</button>
+            </div>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen">
+            <div class="quiz-card">
+
+                <div class="quiz-header">
+                    <div>
+                        <span class="category-label" id="quiz-category">Category</span>
+                        <h2>Hello, <span id="display-name"></span>!</h2>
+                    </div>
+
+                    <div class="timer-box">
+                        <span>⏱️</span>
+                        <span id="timer">15</span>
+                        <small>sec</small>
+                    </div>
+                </div>
+
+                <div class="progress-info">
+                    <span id="question-count">Question 1 of 5</span>
+                    <span id="progress-percent">20%</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div id="progress-fill"></div>
+                </div>
+
+                <div class="question-area">
+                    <h2 id="question">Question appears here</h2>
+                    <div id="options-container" class="options-container"></div>
+                    <div id="feedback" class="feedback"></div>
+                </div>
+
+                <div class="quiz-footer">
+                    <button id="prev-btn" class="secondary-btn">← Previous</button>
+                    <button id="check-btn" class="primary-btn">Check Answer</button>
+                    <button id="next-btn" class="primary-btn">Next →</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Result Screen -->
+        <section id="result-screen" class="screen">
+            <div class="result-card">
+                <div class="result-icon" id="result-icon">🏆</div>
+                <h1 id="result-title">Quiz Completed!</h1>
+                <p id="result-message"></p>
+
+                <div class="score-circle">
+                    <h2 id="percentage">0%</h2>
+                    <span>Your Score</span>
+                </div>
+
+                <div class="result-stats">
+                    <div class="stat-box">
+                        <h2 id="total-questions">0</h2>
+                        <p>Total</p>
+                    </div>
+                    <div class="stat-box correct">
+                        <h2 id="correct-answers">0</h2>
+                        <p>Correct</p>
+                    </div>
+                    <div class="stat-box incorrect">
+                        <h2 id="incorrect-answers">0</h2>
+                        <p>Incorrect</p>
+                    </div>
+                </div>
+
+                <p class="final-score">
+                    Final Score: <strong id="final-score">0</strong>
+                </p>
+
+                <div class="result-buttons">
+                    <button id="restart-btn" class="primary-btn">Play Again 🔄</button>
+                    <button id="home-btn" class="secondary-btn">Home 🏠</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leaderboard Screen -->
+        <section id="leaderboard-screen" class="screen">
+            <div class="leaderboard-card">
+                <h1>🏆 Leaderboard</h1>
+                <p>Top quiz performers</p>
+
+                <div id="leaderboard-list"></div>
+
+                <button id="leaderboard-home-btn" class="primary-btn">
+                    Back to Home
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
